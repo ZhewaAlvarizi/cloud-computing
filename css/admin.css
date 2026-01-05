@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.4);
+  --bg-dark: #0b0f1a;
+  --sidebar-bg: rgba(20, 26, 42, 0.85);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-main: #f1f5f9;
+  --text-dim: #94a3b8;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+body {
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 40%);
+  color: var(--text-main);
+  height: 100vh; overflow: hidden;
+}
+
+.app { display: flex; height: 100vh; }
+
+/* Sidebar & Nav */
+.sidebar { width: 260px; background: var(--sidebar-bg); backdrop-filter: blur(20px); border-right: 1px solid var(--glass-border); padding: 2rem 1.5rem; }
+.logo { font-size: 1.6rem; font-weight: 800; background: linear-gradient(to right, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 3rem; text-align: center; }
+.sidebar nav a { display: block; padding: 12px 18px; color: var(--text-dim); text-decoration: none; border-radius: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.3s; }
+.sidebar nav a:hover, .sidebar nav a.active { background: rgba(99, 102, 241, 0.15); color: white; box-shadow: 0 0 20px var(--primary-glow); }
+
+/* Main Area */
+.main { flex: 1; padding: 2.5rem; overflow-y: auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; background: var(--card-bg); padding: 1rem 2rem; border-radius: 16px; border: 1px solid var(--glass-border); }
+.stat-card { background: var(--card-bg); padding: 1.5rem; border-radius: 20px; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
+
+/* Table */
+table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+th { text-align: left; padding: 10px; color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; }
+td { background: var(--card-bg); padding: 1.2rem 1rem; border-top: 1px solid var(--glass-border); }
+td:first-child { border-radius: 15px 0 0 15px; border-left: 1px solid var(--glass-border); }
+td:last-child { border-radius: 0 15px 15px 0; border-right: 1px solid var(--glass-border); }
+
+/* Buttons */
+.btn { padding: 10px 20px; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; transition: 0.3s; }
+.primary { background: var(--primary); color: white; box-shadow: 0 8px 16px var(--primary-glow); }
+.danger { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); border: 1px solid var(--accent-red); }
+.hidden { display: none; }
+
+/* ================= TAMBAHAN STYLING MODAL ================= */
+
+/* Overlay latar belakang hitam transparan */
+.modal {
+  display: none; /* Sembunyi secara default */
+  position: fixed;
+  z-index: 9999; /* Pastikan di atas semua elemen */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Efek gelap */
+  backdrop-filter: blur(8px); /* Efek blur futuristik */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Kotak Form di tengah */
+.modal-box {
+  background: #1e293b;
+  padding: 2.5rem;
+  border-radius: 24px;
+  width: 400px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: modalPop 0.3s ease-out; /* Animasi muncul */
+}
+
+/* Styling Input di dalam Modal agar seragam */
+.modal-box h3 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: white;
+  outline: none;
+}
+
+.modal-box input:focus {
+  border-color: var(--primary);
+}
+
+.modal-action {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+/* Animasi sederhana agar pop-up terasa smooth */
+@keyframes modalPop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,7 @@
+{
+    "name": "perpus/libsys",
+    "description": "Sistem Informasi Perpustakaan",
+    "require": {
+        "php": "^8.2"
+    }
+}
